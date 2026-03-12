@@ -1,0 +1,68 @@
+{% extends 'base.html' %}
+{% block title %}Manage Tenants - TenantFlow{% endblock %}
+
+{% block content %}
+<div class="grid">
+    <div class="col-12">
+        <div class="glass-card">
+            <div class="card-title" style="margin-bottom:24px;">Assigned Tenants</div>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Name</th>
+                        <th>Email</th>
+                        <th>Phone</th>
+                        <th>Property</th>
+                        <th>Unit</th>
+                        <th>Move In Date</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for profile in tenants %}
+                    <tr>
+                        <td>{{ profile.user.first_name }} {{ profile.user.last_name }}</td>
+                        <td>{{ profile.user.email }}</td>
+                        <td>{{ profile.user.phone_number }}</td>
+                        <td>{{ profile.assigned_unit.property.property_name }}</td>
+                        <td>{{ profile.assigned_unit.unit_number }}</td>
+                        <td>{{ profile.move_in_date|default:"-" }}</td>
+                    </tr>
+                    {% empty %}
+                    <tr>
+                        <td colspan="6" style="text-align:center; color:#a0a0a0; padding:32px;">No assigned tenants found.</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <div class="col-12" style="margin-top:24px;">
+        <div class="glass-card">
+            <div class="card-title" style="margin-bottom:24px;">Unassigned Tenants (Global List for Assignment)</div>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Name</th>
+                        <th>Email</th>
+                        <th style="text-align:right;">Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for tenant_user in all_tenants %}
+                        {% if not tenant_user.tenant_profile.assigned_unit %}
+                        <tr>
+                            <td>{{ tenant_user.first_name }} {{ tenant_user.last_name }}</td>
+                            <td>{{ tenant_user.email }}</td>
+                            <td style="text-align:right;">
+                                <md-text-button href="{% url 'tenant_assign' tenant_user.id %}">Assign to Unit</md-text-button>
+                            </td>
+                        </tr>
+                        {% endif %}
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,46 @@
+{% extends 'base.html' %}
+{% block title %}My Complaints - TenantFlow{% endblock %}
+
+{% block content %}
+<div class="grid">
+    <div class="col-12" style="display:flex; justify-content:space-between; align-items:center; margin-bottom:24px;">
+        <h2 style="margin:0; font-weight:700;">My Complaints</h2>
+        <md-filled-button href="{% url 'tenant_complaint_form' %}">
+            <span class="material-symbols-outlined" slot="icon">report_problem</span> Submit Complaint
+        </md-filled-button>
+    </div>
+    
+    <div class="col-12">
+        <div class="glass-card">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Title</th>
+                        <th>Category</th>
+                        <th>Status</th>
+                        <th>Date</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for complaint in complaints %}
+                    <tr>
+                        <td><strong>{{ complaint.title }}</strong></td>
+                        <td>{{ complaint.get_category_display }}</td>
+                        <td>
+                            <strong style="color:{% if complaint.status == 'PENDING' %}#ffb4ab{% elif complaint.status == 'IN_PROGRESS' %}#ff9800{% else %}#4caf50{% endif %};">
+                                {{ complaint.get_status_display }}
+                            </strong>
+                        </td>
+                        <td style="color:#a0a0a0;">{{ complaint.created_at|date:"M d, Y" }}</td>
+                    </tr>
+                    {% empty %}
+                    <tr>
+                        <td colspan="4" style="text-align:center; color:#a0a0a0; padding:32px;">You haven't submitted any complaints.</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}

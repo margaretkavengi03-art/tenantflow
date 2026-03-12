@@ -1,0 +1,50 @@
+{% extends 'base.html' %}
+{% block title %}My Platform Issues - TenantFlow{% endblock %}
+
+{% block content %}
+<div class="grid">
+    <div class="col-12" style="display:flex; justify-content:space-between; align-items:center; margin-bottom:24px;">
+        <h2 style="margin:0; font-weight:700;">Platform Issues</h2>
+        <md-filled-button href="{% url 'issue_create' %}">
+            <span class="material-symbols-outlined" slot="icon">bug_report</span> Report Issue
+        </md-filled-button>
+    </div>
+
+    <div class="col-12">
+        <div class="glass-card">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Title</th>
+                        <th>Priority</th>
+                        <th>Resolved</th>
+                        <th>Admin Response</th>
+                        <th>Date reported</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for issue in issues %}
+                    <tr>
+                        <td><strong>{{ issue.title }}</strong></td>
+                        <td>{{ issue.get_priority_display }}</td>
+                        <td>
+                            {% if issue.is_resolved %}
+                                <strong style="color:#4caf50;">Yes</strong>
+                            {% else %}
+                                <strong style="color:#ffb4ab;">No</strong>
+                            {% endif %}
+                        </td>
+                        <td style="color:#a0a0a0;">{{ issue.admin_response|default:"-" }}</td>
+                        <td style="color:#a0a0a0;">{{ issue.created_at|date:"M d, Y" }}</td>
+                    </tr>
+                    {% empty %}
+                    <tr>
+                        <td colspan="5" style="text-align:center; color:#a0a0a0; padding:32px;">No issues reported.</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+{% block title %}Manage Units - TenantFlow{% endblock %}
+{% block content %}
+<div class="grid">
+    <div class="col-12" style="display:flex; justify-content:space-between; align-items:center; margin-bottom:24px;">
+        <h2 style="margin:0; font-weight:700;">Property Units</h2>
+        <md-filled-button href="{% url 'unit_create' %}">
+            <span class="material-symbols-outlined" slot="icon">add</span> Add Unit
+        </md-filled-button>
+    </div>
+    {% for unit in units %}
+        <div class="col-3">
+            <div class="glass-card">
+                <div class="card-title" style="font-size:24px; color:white; margin-bottom:16px;">Unit {{ unit.unit_number }}</div>
+                <div style="color:#a0a0a0; margin-bottom:12px; font-size:14px;">Property: <strong style="color:white;">{{ unit.property.property_name }}</strong></div>
+                <div style="color:#a0a0a0; margin-bottom:12px; font-size:14px;">Rent: <strong style="color:white;">Ksh {{ unit.rent_amount }}</strong></div>
+                <div style="margin-bottom:24px; display:flex; align-items:center; gap:8px;">
+                    <span style="display:inline-block; width:10px; height:10px; border-radius:50%; background:{% if unit.is_occupied %}#4caf50{% else %}#f44336{% endif %};"></span>
+                    <strong style="color:{% if unit.is_occupied %}#4caf50{% else %}#f44336{% endif %};">{% if unit.is_occupied %}Occupied{% else %}Vacant{% endif %}</strong>
+                </div>
+            </div>
+        </div>
+    {% empty %}
+        <div class="col-12">
+            <div class="glass-card" style="text-align:center; padding:64px;">
+                <span class="material-symbols-outlined" style="font-size:64px; opacity:0.5; margin-bottom:16px; display:block;">meeting_room</span>
+                <p style="font-size:18px; color:#a0a0a0;">You have not registered any units yet.</p>
+            </div>
+        </div>
+    {% endfor %}
+</div>
+{% endblock %}

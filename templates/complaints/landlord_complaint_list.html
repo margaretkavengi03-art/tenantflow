@@ -1,0 +1,48 @@
+{% extends 'base.html' %}
+{% block title %}Manage Complaints - TenantFlow{% endblock %}
+
+{% block content %}
+<div class="grid">
+    <div class="col-12">
+        <div class="glass-card">
+            <div class="card-title" style="margin-bottom:24px;">Tenant Complaints</div>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Title</th>
+                        <th>Property/Unit</th>
+                        <th>Tenant</th>
+                        <th>Category</th>
+                        <th>Status</th>
+                        <th>Date</th>
+                        <th style="text-align:right;">Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for complaint in complaints %}
+                    <tr>
+                        <td><strong>{{ complaint.title }}</strong></td>
+                        <td>{{ complaint.property.property_name }} - {{ complaint.tenant.tenant_profile.assigned_unit.unit_number|default:"N/A" }}</td>
+                        <td>{{ complaint.tenant.first_name }} {{ complaint.tenant.last_name }}</td>
+                        <td><div style="background:rgba(255,255,255,0.05); padding:4px 8px; border-radius:8px; display:inline-block; font-size:12px;">{{ complaint.get_category_display }}</div></td>
+                        <td>
+                            <strong style="color:{% if complaint.status == 'PENDING' %}#ffb4ab{% elif complaint.status == 'IN_PROGRESS' %}#ff9800{% else %}#4caf50{% endif %};">
+                                {{ complaint.get_status_display }}
+                            </strong>
+                        </td>
+                        <td style="color:#a0a0a0;">{{ complaint.created_at|date:"M d, Y" }}</td>
+                        <td style="text-align:right;">
+                            <md-text-button href="{% url 'landlord_complaint_detail' complaint.id %}">Review</md-text-button>
+                        </td>
+                    </tr>
+                    {% empty %}
+                    <tr>
+                        <td colspan="7" style="text-align:center; color:#a0a0a0; padding:32px;">No complaints found. Room looks shiny and spotless.</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,24 @@
+{% extends 'base.html' %}
+{% block title %}Register - TenantFlow{% endblock %}
+{% block content %}
+<div class="grid">
+    <div class="col-12 text-center" style="text-align: center; margin-bottom:32px;">
+        <h2 style="font-size:40px; font-weight:700;">Select Account Type</h2>
+        <p style="color:#a0a0a0; font-size:18px;">Choose your role to get started.</p>
+    </div>
+    <div class="col-6" style="grid-column-start: 4;">
+        <div class="glass-card" style="text-align:center; padding: 48px;">
+            <span class="material-symbols-outlined" style="font-size:64px; color:var(--md-sys-color-primary); margin-bottom:24px;">real_estate_agent</span>
+            <div class="card-title" style="font-size:32px;">Landlord</div>
+            <p style="margin-bottom:32px; color:#a0a0a0;">I want to manage properties, units, and tenants.</p>
+            <md-filled-button href="{% url 'register_landlord' %}" style="width:100%;">Register as Landlord</md-filled-button>
+        </div>
+        <div class="glass-card" style="text-align:center; padding: 48px; margin-top: 24px;">
+            <span class="material-symbols-outlined" style="font-size:64px; color:var(--md-sys-color-secondary); margin-bottom:24px;">person</span>
+            <div class="card-title" style="font-size:32px;">Tenant</div>
+            <p style="margin-bottom:32px; color:#a0a0a0;">I want to join a property and manage my tenancy.</p>
+            <md-filled-tonal-button href="{% url 'register_tenant' %}" style="width:100%;">Register as Tenant</md-filled-tonal-button>
+        </div>
+    </div>
+</div>
+{% endblock %}

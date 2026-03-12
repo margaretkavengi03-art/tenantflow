@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+{% block title %}Home - TenantFlow{% endblock %}
+{% block content %}
+<div class="grid" style="margin-top: 80px;">
+    <div class="col-8" style="grid-column: span 12; text-align: center;">
+        <span class="material-symbols-outlined" style="font-size: 80px; color: var(--md-sys-color-primary); margin-bottom:20px;">apartment</span>
+        <h1 style="font-size: 64px; font-weight:700; margin-bottom: 24px; background: linear-gradient(90deg, #82b1ff, #b3c5ff); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">Welcome to TenantFlow</h1>
+        <p style="font-size: 24px; color: #a0a0a0; max-width: 800px; margin: 0 auto 40px auto;">
+            The ultra-modern platform for landlords, tenants, and property managers. Experience property management redefined.
+        </p>
+        {% if not user.is_authenticated %}
+            <div style="display:flex; gap:16px; justify-content:center;">
+                <md-filled-button href="{% url 'login' %}" style="--md-filled-button-container-shape:24px; height:56px; font-size:18px;">Login to Account</md-filled-button>
+                <md-outlined-button href="{% url 'register' %}" style="--md-outlined-button-container-shape:24px; height:56px; font-size:18px;">Create an Account</md-outlined-button>
+            </div>
+        {% else %}
+            <md-filled-button href="{% url 'dashboard' %}" style="--md-filled-button-container-shape:24px; height:56px; font-size:18px;">Go to Dashboard</md-filled-button>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

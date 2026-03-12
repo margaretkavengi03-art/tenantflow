@@ -1,0 +1,45 @@
+{% extends 'base.html' %}
+{% block title %}Property Configuration - TenantFlow{% endblock %}
+{% block content %}
+<div class="grid">
+    <div class="col-6" style="grid-column-start: 4;">
+        <div class="glass-card">
+            <div class="card-title">Property Configuration</div>
+            
+                    <form method="POST">
+                        {% csrf_token %}
+                        {% for field in form %}
+                            {% if field.field.widget.input_type == "checkbox" %}
+                                <label style="display:flex; align-items:center; gap:12px; cursor:pointer;">
+                                    <md-checkbox name="{{ field.html_name }}" {% if field.value %}checked{% endif %}></md-checkbox>
+                                    {{ field.label }}
+                                </label>
+                            {% elif field.field.widget.template_name == "django/forms/widgets/select.html" %}
+                                <md-outlined-select label="{{ field.label }}" name="{{ field.html_name }}">
+                                    <md-select-option value="">
+                                        <div slot="headline">---------</div>
+                                    </md-select-option>
+                                    {% for choice_value, choice_label in field.field.choices %}
+                                        <md-select-option value="{{ choice_value }}" {% if field.value|stringformat:"s" == choice_value|stringformat:"s" %}selected{% endif %}>
+                                            <div slot="headline">{{ choice_label }}</div>
+                                        </md-select-option>
+                                    {% endfor %}
+                                </md-outlined-select>
+                            {% elif field.field.widget.template_name == "django/forms/widgets/textarea.html" %}
+                                <md-outlined-text-field type="textarea" rows="5" label="{{ field.label }}" name="{{ field.html_name }}" value="{{ field.value|default:'' }}"></md-outlined-text-field>
+                            {% else %}
+                                <md-outlined-text-field label="{{ field.label }}" name="{{ field.html_name }}" type="{{ field.field.widget.input_type|default:'text' }}" value="{{ field.value|default:'' }}"></md-outlined-text-field>
+                            {% endif %}
+                            {% if field.help_text %}<div style="font-size:12px; color:gray; margin-top:-10px;">{{ field.help_text }}</div>{% endif %}
+                            {% if field.errors %}<div style="font-size:12px; color:var(--md-sys-color-error); margin-top:-10px;">{{ field.errors.0 }}</div>{% endif %}
+                        {% endfor %}
+                        <md-filled-button type="submit">Submit</md-filled-button>
+                    </form>
+    
+            <div style="margin-top:24px; border-top:1px solid var(--glass-border); padding-top:16px;">
+                <md-text-button href="{% url 'property_list' %}">Cancel</md-text-button>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
